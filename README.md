@@ -31,18 +31,30 @@ Em um cenário onde a rota de ônibus é circular (ou seja, o ônibus retorna au
 
 Nesse caso, o último nó apontaria novamente para o primeiro, permitindo percorrer a rota continuamente sem necessidade de reinicialização.
 
-Além disso, se o sistema tivesse restrições severas de memória e não necessitasse de navegação reversa, uma lista simplesmente encadeada poderia ser utilizada por ser mais leve.# 01 - Lista Simplesmente Encadeada (Linked List)
+Além disso, se o sistema tivesse restrições severas de memória e não necessitasse de navegação reversa, uma lista simplesmente encadeada poderia ser utilizada por ser mais leve.
+
+## Funcionamento
+
+O sistema simula uma rota de ônibus, permitindo ao usuário:
+
+- Inserir paradas no início, fim ou posição específica
+- Remover paradas
+- Buscar paradas por nome 
+- Visualizar a rota em ordem direta ou inversa
+- Contar o número total de paradas
+
+A interação é feita por meio de um menu no terminal.
 
 ## Funcionalidades
-- [ ] Inserir parada no início: Adiciona um novo ponto no começo da rota
-- [ ] Inserir parada no fim: Adiciona um novo ponto no final da rota
-- [ ] Inserir parada por posição: Insere entre dois pontos já existentes
-- [ ] Remover primeira parada: Remove o primeiro nó da lista
-- [ ] Remover última parada: Remove o último nó da lista
-- [ ] Buscar parada por nome: Localiza por nome (correspondência parcial aceita)
-- [ ] Listar rota completa (ida): Exibe todos os pontos em ordem direta
-- [ ] Listar rota em ordem inversa: Exibe o trajeto percorrido de trás para frente
-- [ ] Contar paradas: Exibe o total de pontos cadastrados na rota
+- Inserir parada no início: Adiciona um novo ponto no começo da rota
+- Inserir parada no fim: Adiciona um novo ponto no final da rota
+- Inserir parada por posição: Insere entre dois pontos já existentes
+- Remover primeira parada: Remove o primeiro nó da lista
+- Remover última parada: Remove o último nó da lista
+- Buscar parada por nome: Localiza por nome (correspondência parcial aceita)
+- Listar rota completa (ida): Exibe todos os pontos em ordem direta
+- Listar rota em ordem inversa: Exibe o trajeto percorrido de trás para frente
+- Contar paradas: Exibe o total de pontos cadastrados na rota
 
 ## Pré-requisitos
 
@@ -51,6 +63,7 @@ Além disso, se o sistema tivesse restrições severas de memória e não necess
 - **Compilador:** GCC/G++
 - **versão GCC** gcc.exe (MinGW.org GCC-6.3.0-1) 6.3.0
 - **Debugger:** GDB
+- Terminal ou prompt de comando
 - **Editor:** Visual Studio Code (opcional)
 
 
@@ -61,20 +74,19 @@ Além disso, se o sistema tivesse restrições severas de memória e não necess
 
 # Execução
 
-## Depuração (Debugging)
+## Execução via terminal
 
-### Via VSCode (Interface Gráfica)
+Compile o programa principal:
 
-O projeto já está configurado com os arquivos `.vscode/tasks.json` e `.vscode/launch.json`.
-
-1.  Abra a pasta do projeto no VSCode.
-2.  Acesse a aba **Run and Debug** e clique em "Debug itinerario".
-3.  O VSCode irá compilar o projeto com símbolos de debug (`-g`) automaticamente antes de iniciar a sessão.
+```bash
+g++ main.cpp src/itinerario.cpp -I include -o programa
+.\programa.exe
+````
 
 
 Para compilar e rodar os testes:
 
 ```bash
-g++ tests/tests.cpp src/itinerario.cpp -Iinclude -o tests_bin
+g++ tests/tests.cpp src/itinerario.cpp -I include -o tests_bin
 ./tests_bin
 ```

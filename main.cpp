@@ -10,6 +10,8 @@ int main() {
     int pos;
 
     do {
+        system("cls"); 
+
         cout << "\n1 Inserir início";
         cout << "\n2 Inserir fim";
         cout << "\n3 Inserir posição";
@@ -30,47 +32,58 @@ int main() {
                 cout << "Nome da parada: ";
                 getline(cin, nome);
                 inserirInicio(lista, nome);
+                system("pause");
                 break;
 
             case 2:
                 cout << "Nome da parada: ";
                 getline(cin, nome);
                 inserirFim(lista, nome);
+                system("pause");
                 break;
 
             case 3:
                 cout << "Posicao: ";
                 cin >> pos;
                 cin.ignore();
+                pos-1; 
                 cout << "Nome da parada: ";
                 getline(cin, nome);
                 inserirPosicao(lista, nome, pos);
+                system("pause");
                 break;
 
             case 4:
                 removerInicio(lista);
+                system("pause");
                 break;
 
             case 5:
                 removerFim(lista);
+                system("pause");
                 break;
 
             case 6:
                 cout << "Buscar nome: ";
                 getline(cin, nome);
                 buscarParada(lista, nome);
+                system("pause");
+
                 break;
 
             case 7:
                 listar(lista);
+                system("pause");
                 break;
 
             case 8:
                 listarInverso(lista);
+                system("pause");
                 break;
 
             case 9:
                 cout << "Total: " << contarParadas(lista) << endl;
+                system("pause");
                 break;
 
             case 0:

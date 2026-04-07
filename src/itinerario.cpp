@@ -33,6 +33,7 @@ void inserirInicio(Itinerario *lista, string nome)
 
     lista->inicio = novo;
     lista->cardinalidade++;
+    cout << "Parada inserida no inicio: " << nome << endl;
 }
 
 void inserirFim(Itinerario *lista, string nome)
@@ -51,6 +52,7 @@ void inserirFim(Itinerario *lista, string nome)
 
     lista->fim = novo;
     lista->cardinalidade++;
+    cout << "Parada inserida no fim: " << nome << endl;
 }
 
 void inserirPosicao(Itinerario *lista, string nome, int pos)
@@ -87,6 +89,7 @@ void inserirPosicao(Itinerario *lista, string nome, int pos)
     atual->ant = novo;
 
     lista->cardinalidade++;
+    cout << "Parada inserida na posicao " << pos << ": " << nome << endl;
 }
 
 void listar(Itinerario *lista)
@@ -128,6 +131,7 @@ void removerInicio(Itinerario *lista)
 
     delete temp;
     lista->cardinalidade--;
+    cout << "Parada removida do inicio" << endl;    
 }
 
 void removerFim(Itinerario *lista)
@@ -145,18 +149,23 @@ void removerFim(Itinerario *lista)
 
     delete temp;
     lista->cardinalidade--;
+    cout << "Parada removida do fim" << endl;
 }
 
 void buscarParada(Itinerario *lista, string nome)
 {
     Parada* atual = lista->inicio;
+    bool encontrou = false;
 
     while (atual != nullptr) {
         if (atual->nome.find(nome) != string::npos) {
             cout << "Encontrado: " << atual->nome << endl;
+            encontrou = true;
         }
         atual = atual->prox;
     }
+    if(!encontrou)
+    cout << "Parada nao encontrada" << endl;
 }
 
 void destroiLista(Itinerario *lista)
@@ -172,6 +181,7 @@ void destroiLista(Itinerario *lista)
     lista->inicio = nullptr;
     lista->fim = nullptr;
     lista->cardinalidade = 0;
+    cout << "Lista destruida" << endl;
 }
 
 int contarParadas(Itinerario *lista)
